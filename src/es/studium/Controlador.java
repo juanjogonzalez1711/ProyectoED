@@ -10,7 +10,7 @@ import java.awt.event.WindowListener;
  * Capa de Controlador - Sistema de Venta de Tickets.
  * Implementa las interfaces controladoras de eventos de AWT. Actúa como mediador
  * coordinando las llamadas de interacción del usuario en la Vista con los procesos del Modelo.
- * * @author TuNombre y TuPareja
+ * * @author juanjo
  * @version 1.0
  */
 public class Controlador implements ActionListener, WindowListener {
@@ -23,7 +23,7 @@ public class Controlador implements ActionListener, WindowListener {
     String eventoSeleccionado = "";
     String tipoSeleccionado = "";
     String nombreCliente = "";
-    String emailCliente = ""; // Variable modificada para el Email en lugar de DNI
+    String emailCliente = ""; 
     int cantidadTickets = 0;
     double precioUnitario = 0.0;
     double precioTotal = 0.0;
@@ -63,7 +63,7 @@ public class Controlador implements ActionListener, WindowListener {
         // Extracción de la etiqueta descriptiva del componente emisor
         String botonPulsado = ((Button) e.getSource()).getLabel();
 
-        // FLUJO - PANTALLA INICIAL: Solicitud de catálogo
+        //PANTALLA INICIAL: Solicitud de catálogo
         if (botonPulsado.equals("Información de Eventos")) {
             String datosEventos = modelo.obtenerListaEventos();
             vista.txtAreaEventos.setText(datosEventos);
@@ -74,7 +74,7 @@ public class Controlador implements ActionListener, WindowListener {
             
             vista.mostrarPantallaFormulario();
         }
-        // FLUJO - PANTALLA INICIAL: Acceso directo a compra rápida
+        //PANTALLA INICIAL: Acceso directo a compra rápida
         else if (botonPulsado.equals("Sacar Ticket")) {
             vista.txtAreaEventos.setText("--- FORMULARIO DE COMPRA RÁPIDA ---");
             modelo.cargarComboEventos(vista.comboEventos);
@@ -82,21 +82,21 @@ public class Controlador implements ActionListener, WindowListener {
             
             vista.mostrarPantallaFormulario();
         }
-        // FLUJO - FORMULARIO: Cancelación y retorno de navegación
+        //FORMULARIO: Cancelación y retorno de navegación
         else if (botonPulsado.equals("Volver")) {
             vista.mostrarPantallaHome();
         }
-        // FLUJO - FORMULARIO: Validación sintáctica de datos del solicitante
+        //FORMULARIO: Validación sintáctica de datos del solicitante
         else if (botonPulsado.equals("Siguiente")) {
             try {
                 // Captura y limpieza de espacios en blanco de los controles
                 eventoSeleccionado = vista.comboEventos.getSelectedItem();
                 tipoSeleccionado = vista.comboTipos.getSelectedItem();
                 nombreCliente = vista.txtNombre.getText().trim();
-                emailCliente = vista.txtEmail.getText().trim(); // Captura modificada al nuevo txtEmail de la Vista
+                emailCliente = vista.txtEmail.getText().trim();
                 cantidadTickets = Integer.parseInt(vista.txtCantidad.getText().trim());
 
-                // Validación lógica manual de obligatoriedad de campos (incluyendo el email)
+                // Validación lógica manual de obligatoriedad de campos 
                 if (nombreCliente.isEmpty() || emailCliente.isEmpty() || cantidadTickets <= 0) {
                     throw new Exception();
                 }
@@ -105,7 +105,6 @@ public class Controlador implements ActionListener, WindowListener {
                 precioUnitario = modelo.obtenerPrecioTipo(tipoSeleccionado);
                 precioTotal = precioUnitario * cantidadTickets;
 
-                // Generación estructurada del resumen reflejando exclusivamente el Email
                 String resumen = "RESUMEN DE COMPRA KIOSKO\n"
                                + "===========================\n"
                                + "Evento: " + eventoSeleccionado + "\n"
@@ -125,14 +124,13 @@ public class Controlador implements ActionListener, WindowListener {
                 vista.txtAreaEventos.setText("[AVISO] Rellena todos los campos correctamente y pon una cantidad válida.");
             }
         }
-        // FLUJO - RESUMEN: Abortar transacción en curso
+        //RESUMEN: Abortar transacción en curso
         else if (botonPulsado.equals("Cancelar")) {
             limpiarCamposFormulario();
             vista.mostrarPantallaHome();
         }
-        // FLUJO - RESUMEN: Confirmación de orden de pago y registro definitivo
+        //RESUMEN: Confirmación de orden de pago y registro definitivo
         else if (botonPulsado.equals("Confirmar y Pagar")) {
-            // Envío adaptado de parámetros al modelo utilizando la variable emailCliente
             boolean insertadoCorrectamente = modelo.guardarTicketBD(
                 eventoSeleccionado, tipoSeleccionado, nombreCliente, emailCliente, cantidadTickets, precioTotal
             );
@@ -143,7 +141,7 @@ public class Controlador implements ActionListener, WindowListener {
                 vista.txtAreaResumen.setText("[ERROR] No se pudo guardar el ticket en la Base de Datos. Comprueba la conexión.");
             }
         }
-        // FLUJO - PANTALLA FINAL: Finalización de sesión y reset de variables
+        //PANTALLA FINAL: Finalización de sesión y reset de variables
         else if (botonPulsado.equals("Aceptar")) {
             limpiarCamposFormulario();
             vista.mostrarPantallaHome();
@@ -156,7 +154,7 @@ public class Controlador implements ActionListener, WindowListener {
      */
     private void limpiarCamposFormulario() {
         vista.txtNombre.setText("");
-        vista.txtEmail.setText(""); // Limpieza adaptada al campo txtEmail
+        vista.txtEmail.setText(""); 
         vista.txtCantidad.setText("");
         vista.txtAreaEventos.setText("");
         vista.txtAreaResumen.setText("");

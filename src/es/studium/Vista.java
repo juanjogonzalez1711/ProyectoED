@@ -16,28 +16,28 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
 /**
- * Capa de Vista (UI) - Sistema de Venta de Tickets.
+ * Vista - Sistema de Venta de Tickets.
  * Diseña la interfaz gráfica del kiosko autoservicio utilizando componentes 
  * clásicos de AWT (Abstract Window Toolkit) coordinados con layouts avanzados.
- * * @author TuNombre y TuPareja
+ * * @author juanjo
  * @version 1.0
  */
 public class Vista {
 
-    // Ventana física principal contenedora del Kiosko
+    // Ventana física principal del Kiosko
     Frame ventana = new Frame("Kiosko Autoservicio - Venta de Tickets");
     
-    // Contenedor dinámico central y gestor de pantallas (CardLayout)
+    // Contenedor gestor de pantallas
     Panel contenedorCartas = new Panel();
     CardLayout cartasLayout = new CardLayout();
 
-    // COMPONENTES - PANTALLA PRINCIPAL (Home)
+    // PANTALLA PRINCIPAL (Home)
     Panel panelHome = new Panel();
     Label lblBienvenida = new Label("BIENVENIDO AL KIOSKO DE TICKETS", Label.CENTER);
     Button btnInfoEventos = new Button("Información de Eventos");
     Button btnSacarTicket = new Button("Sacar Ticket");
 
-    // COMPONENTES - PANTALLA CONSULTA Y FORMULARIO DE CLIENTE
+    // PANTALLA CONSULTA Y FORMULARIO DE CLIENTE
     Panel panelFormulario = new Panel();
     TextArea txtAreaEventos = new TextArea(5, 40); // Visor de registros SQL
     Choice comboEventos = new Choice(); // Desplegable de selección AWT
@@ -48,13 +48,13 @@ public class Vista {
     Button btnSiguiente = new Button("Siguiente");
     Button btnVolverHome = new Button("Volver");
 
-    // COMPONENTES - PANTALLA DE RESUMEN DE TRANSACCIÓN
+    // PANTALLA DE RESUMEN DE TRANSACCIÓN
     Panel panelResumen = new Panel();
     TextArea txtAreaResumen = new TextArea(8, 40); // Desglose monetario
     Button btnConfirmarPagar = new Button("Confirmar y Pagar");
     Button btnCancelar = new Button("Cancelar");
 
-    // COMPONENTES - PANTALLA FINAL DE AGRADECIMIENTO
+    // PANTALLA FINAL DE AGRADECIMIENTO
     Panel panelFinal = new Panel();
     Label lblGracias = new Label("¡Gracias por su compra! Su ticket ha sido procesado.", Label.CENTER);
     Button btnAceptarFinal = new Button("Aceptar");
@@ -68,19 +68,19 @@ public class Vista {
         ventana.setLayout(new BorderLayout());
         contenedorCartas.setLayout(cartasLayout);
 
-        // --- MAQUETACIÓN DE PANTALLA 1: HOME (Estructura en Rejilla Vertical) ---
+        // HOME 
         panelHome.setLayout(new GridLayout(3, 1, 10, 10));
         lblBienvenida.setBackground(Color.LIGHT_GRAY);
         panelHome.add(lblBienvenida);
         panelHome.add(btnInfoEventos);
         panelHome.add(btnSacarTicket);
 
-        // --- MAQUETACIÓN DE PANTALLA 2: FORMULARIO (Diseño Mixto) ---
+        // FORMULARIO 
         panelFormulario.setLayout(new BorderLayout());
         txtAreaEventos.setEditable(false); // Evita alteraciones externas del texto
         panelFormulario.add(txtAreaEventos, BorderLayout.NORTH);
         
-        // Rejilla de inserción de campos de entrada de datos
+        // inserción de campos de entrada de datos
         Panel panelCampos = new Panel(new GridLayout(6, 2, 5, 5));
         panelCampos.add(new Label("Selecciona Evento:"));
         panelCampos.add(comboEventos);
@@ -96,7 +96,7 @@ public class Vista {
         panelCampos.add(btnSiguiente);
         panelFormulario.add(panelCampos, BorderLayout.CENTER);
 
-        // --- MAQUETACIÓN DE PANTALLA 3: CONFIRMACIÓN ---
+        // CONFIRMACIÓN
         panelResumen.setLayout(new BorderLayout());
         txtAreaResumen.setEditable(false);
         panelResumen.add(new Label("Resumen de Transacción:", Label.CENTER), BorderLayout.NORTH);
@@ -107,13 +107,13 @@ public class Vista {
         panelBotonesResumen.add(btnConfirmarPagar);
         panelResumen.add(panelBotonesResumen, BorderLayout.SOUTH);
 
-        // --- MAQUETACIÓN DE PANTALLA 4: FINALIZACIÓN ---
+        // FINALIZACIÓN
         panelFinal.setLayout(new GridLayout(2, 1, 10, 10));
         lblGracias.setBackground(Color.GREEN);
         panelFinal.add(lblGracias);
         panelFinal.add(btnAceptarFinal);
 
-        // Inserción ordenada de los paneles secundarios dentro del CardLayout
+        // Inserción ordenada de los paneles secundarios 
         contenedorCartas.add(panelHome, "P_HOME");
         contenedorCartas.add(panelFormulario, "P_FORMULARIO");
         contenedorCartas.add(panelResumen, "P_RESUMEN");
@@ -122,11 +122,11 @@ public class Vista {
         // Adición del organizador de cartas a la zona central de la ventana
         ventana.add(contenedorCartas, BorderLayout.CENTER);
 
-        // Atributos físicos y dimensiones de la UI
+        // Atributos físicos y dimensiones
         ventana.setSize(450, 400);
         ventana.setLocationRelativeTo(null); // Centrado de coordenadas en pantalla
         
-        // Gestión anónima del control de apagado para liberar recursos al cerrar la ventana
+        
         ventana.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent e) {
@@ -135,7 +135,7 @@ public class Vista {
         });
     }
 
-    // Métodos funcionales de navegación para la alternancia de ventanas desde el Controlador
+    
     public void mostrarPantallaHome() {
         cartasLayout.show(contenedorCartas, "P_HOME");
     }

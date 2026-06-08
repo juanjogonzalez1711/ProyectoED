@@ -7,12 +7,12 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 /**
- * Capa de Modelo - Sistema de Venta de Tickets.
+ *  Modelo - Sistema de Venta de Tickets.
  * Encapsula de forma exclusiva la lógica del negocio, el procesamiento de
  * datos y la ejecución de sentencias DML/DQL contra la base de datos MySQL.
  * Adaptado a la estructura de tablas: Eventos, TipoEntrada y Entrada.
  * 
- * @author TuNombre y TuPareja
+ * @author juanjo
  * @version 1.1
  */
 public class Modelo {
@@ -76,7 +76,7 @@ public class Modelo {
         Connection con = null;
         Statement st = null;
         ResultSet rs = null;
-        combo.removeAll(); // Limpieza preventiva del componente gráfico
+        combo.removeAll(); 
 
         try {
             con = config.getConexion();
